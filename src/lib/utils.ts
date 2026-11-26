@@ -32,3 +32,7 @@ export function isBookingMissed(
   if (booking.attended === false) return true;
   return hasEndPassed(booking, now);
 }
+
+// Número de control: 8 dígitos, con "C" opcional al inicio (alumnos que cambiaron de carrera, ej. C20400798).
+export const CONTROL_NUMBER_REGEX = /^C?\d{8}$/;
+export const normalizeControlNumber = (value: string) => value.trim().toUpperCase();

@@ -6,6 +6,7 @@ import {
 import { Team, Student } from '@/types';
 import TeamService from '@/lib/teamService';
 import ConfigService from '@/lib/configService';
+import { normalizeControlNumber } from '@/lib/utils';
 
 interface TeamsModalProps {
     isOpen: boolean;
@@ -101,7 +102,7 @@ export default function TeamsModal({ isOpen, onClose }: TeamsModalProps) {
 
         const cleanMembers: Student[] = members.map(m => ({
             name: m.name.trim(),
-            controlNumber: m.controlNumber.trim()
+            controlNumber: normalizeControlNumber(m.controlNumber)
         }));
 
         const validationError = TeamService.validateMembers(cleanMembers);
@@ -377,7 +378,7 @@ export default function TeamsModal({ isOpen, onClose }: TeamsModalProps) {
                                                                     value={m.controlNumber}
                                                                     onChange={e => updateMember(m.id, 'controlNumber', e.target.value)}
                                                                     placeholder="No. Control"
-                                                                    maxLength={8}
+                                                                    maxLength={9}
                                                                     className="w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md px-2.5 py-1.5 text-sm font-mono focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                                                                 />
                                                             </div>

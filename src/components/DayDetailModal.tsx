@@ -155,15 +155,14 @@ export default function DayDetailModal({
           </div>
         )}
 
-        <div className="flex justify-between items-end mt-auto gap-2">
-          <p className="text-xs">{booking.startTime} - {booking.endTime}</p>
-          <button
-            onClick={() => handleMaterialsClick(booking)}
-            className="text-[10px] bg-white/20 hover:bg-white/30 px-2 py-1 rounded"
-          >
-            Materiales
-          </button>
-        </div>
+        <p className="text-xs mt-auto pr-20">{booking.startTime} - {booking.endTime}</p>
+        {/* Anclado a la esquina: en reservas de 1 hora la tarjeta recorta el contenido y lo ocultaba */}
+        <button
+          onClick={() => handleMaterialsClick(booking)}
+          className="absolute bottom-1 right-1 text-[10px] bg-black/30 hover:bg-black/40 px-2 py-1 rounded"
+        >
+          Materiales
+        </button>
       </div>
     );
   };

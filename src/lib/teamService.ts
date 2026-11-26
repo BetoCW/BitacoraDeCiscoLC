@@ -1,4 +1,5 @@
 import { Team, Student } from '@/types';
+import { CONTROL_NUMBER_REGEX, normalizeControlNumber } from '@/lib/utils';
 
 class TeamService {
     private static readonly STORAGE_KEY = 'lab_teams';
@@ -71,11 +72,12 @@ class TeamService {
         for (let i = 0; i < members.length; i++) {
             const m = members[i];
             if (!m.name.trim()) return `Falta el nombre del integrante #${i + 1}.`;
-            if (!/^\d{8}$/.test(m.controlNumber.trim()))
-                return `El número de control del integrante #${i + 1} debe tener 8 dígitos.`;
-            if (seen.has(m.controlNumber.trim()))
-                return `El número de control ${m.controlNumber} está duplicado.`;
-            seen.add(m.controlNumber.trim());
+            const control = normalizeControlNumber(m.controlNumber);
+            if (!CONTROL_NUMBER_REGEX.test(control))
+                return `El número de control del integrante #${i + 1} debe tener 8 dígitos (o C + 8 dígitos).`;
+            if (seen.has(control))
+                return `El número de control ${control} está duplicado.`;
+            seen.add(control);
         }
         return null;
     }

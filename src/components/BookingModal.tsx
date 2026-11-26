@@ -6,6 +6,7 @@ import { format, parse } from 'date-fns';
 import BookingService from '@/lib/bookingService';
 import ConfigService from '@/lib/configService';
 import TeamService from '@/lib/teamService';
+import { CONTROL_NUMBER_REGEX, normalizeControlNumber } from '@/lib/utils';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -194,15 +195,15 @@ export default function BookingModal({ isOpen, onClose, onAddBooking, onUpdateBo
     for (let i = 0; i < teamMembers.length; i++) {
       const member = teamMembers[i];
       const name = member.name.trim();
-      const control = member.controlNumber.trim();
+      const control = normalizeControlNumber(member.controlNumber);
 
       if (!name || !control) {
         setError(`Faltan datos en el integrante #${i + 1}.`);
         return;
       }
 
-      if (!/^\d{8}$/.test(control)) {
-        setError(`El número de control de ${name || 'integrante #' + (i + 1)} debe tener 8 dígitos.`);
+      if (!CONTROL_NUMBER_REGEX.test(control)) {
+        setError(`El número de control de ${name || 'integrante #' + (i + 1)} debe tener 8 dígitos (o C + 8 dígitos).`);
         return;
       }
 
@@ -444,7 +445,7 @@ export default function BookingModal({ isOpen, onClose, onAddBooking, onUpdateBo
                               value={member.controlNumber}
                               onChange={(e) => updateTeamMember(member.id, 'controlNumber', e.target.value)}
                               placeholder="20400798"
-                              maxLength={8}
+                              maxLength={9}
                               className="w-full bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow text-sm font-mono p-2 hover:border-gray-400"
                             />
                           </div>
